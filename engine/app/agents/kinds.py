@@ -3,6 +3,9 @@
 - ``llm``: Pantheon's own loop around a model (app/agents/graph.py). The default.
 - ``human``: a person. Messages to them wait in the user's Inbox, and whoever answers
   does so as that agent (app/services/humans.py). They never take turns.
+- ``linked``: a Claude Code or Codex session the user runs themselves, linked to Pantheon
+  (app/services/linked.py). Pantheon shows its work; it never takes turns here, and
+  messages to it reach it at its next step.
 - Every other kind comes from a plugin pack (``PackApi.agent_kind``): the shipped
   agent-kinds pack adds ``cli`` (Claude Code, Codex, Hermes or any command-line agent) and
   ``remote`` (an agent behind an HTTP API: OpenAI-compatible, A2A or a plain webhook).
@@ -29,7 +32,9 @@ from typing import Any
 
 from app.models import Agent, Org
 
-BUILTIN = ("llm", "human")
+BUILTIN = ("llm", "human", "linked")
+# Kinds the runtime never runs: their messages wait for someone outside it.
+PASSIVE = ("human", "linked")
 
 
 @dataclass
@@ -158,6 +163,8 @@ class Kind:
     validate: Callable[[dict[str, Any]], dict[str, Any]] | None = None
     pack: str = ""
     check: Check | None = None
+    # False: made by Pantheon itself (a linked session), never chosen for a new agent.
+    listed: bool = True
 
     def info(self) -> dict[str, Any]:
         return {"id": self.id, "label": self.label, "description": self.description,
@@ -171,6 +178,9 @@ _KINDS: dict[str, Kind] = {
     "human": Kind("human", "A person", "A person in the organization: messages to them wait "
                   "in your Inbox, and you (or whoever you hand it to) answer as them. Human "
                   "in the loop.", None),
+    "linked": Kind("linked", "Your own tool", "A Claude Code or Codex session you run "
+                   "yourself, linked to Pantheon: its work shows here, and what you write to "
+                   "it reaches it at its next step.", None, listed=False),
 }
 
 
@@ -190,7 +200,7 @@ def get(kind_id: str) -> Kind | None:
 
 
 def all_kinds() -> list[Kind]:
-    return [k for k in _KINDS.values() if get(k.id) is not None]
+    return [k for k in _KINDS.values() if k.listed and get(k.id) is not None]
 
 
 def validate(kind_id: str, runner: dict[str, Any] | None) -> dict[str, Any]:

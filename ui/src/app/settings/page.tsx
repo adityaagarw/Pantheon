@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { HostStatusCard } from "@/components/HostStatus";
 import { AccountsPanel } from "@/components/settings/AccountsPanel";
 import { McpServersPanel } from "@/components/settings/McpServersPanel";
+import { LinkedToolsPanel } from "@/components/settings/LinkedToolsPanel";
 import { ServerPanel } from "@/components/settings/ServerPanel";
 import { Badge, Button, Card, ErrorNote, Field, Input, Modal, Select, Tabs, Toggle } from "@/components/ui";
 import { api, type VoiceConfig } from "@/lib/api";
@@ -11,9 +12,10 @@ import type { Provider, ProviderModel } from "@/lib/types";
 import { browserSttSupported, browserTtsSupported, listen, speak, voiceStatus, type Listener } from "@/lib/voice";
 
 export default function SettingsPage() {
-  const [tab, setTab] = useState<"providers" | "accounts" | "agents" | "mcp" | "voice" | "computer" | "server">(() =>
-    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab") === "accounts" ? "accounts" : "providers",
-  );
+  const [tab, setTab] = useState<"providers" | "accounts" | "agents" | "mcp" | "voice" | "computer" | "server" | "tools">(() => {
+    const asked = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("tab") : null;
+    return asked === "accounts" || asked === "tools" ? asked : "providers";
+  });
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
@@ -30,6 +32,7 @@ export default function SettingsPage() {
             { value: "voice", label: "Voice" },
             { value: "computer", label: "This computer" },
             { value: "server", label: "Server" },
+            { value: "tools", label: "Your tools" },
           ]}
         />
         <div className="mt-6">
@@ -45,6 +48,7 @@ export default function SettingsPage() {
           {tab === "voice" && <Voice />}
           {tab === "computer" && <HostStatusCard />}
           {tab === "server" && <ServerPanel />}
+          {tab === "tools" && <LinkedToolsPanel />}
         </div>
       </div>
     </div>

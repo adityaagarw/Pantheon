@@ -31,7 +31,7 @@ from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage, Tool
 from langgraph.types import Command
 from sqlalchemy import func, select, text, update
 
-from app.agents import signals
+from app.agents import kinds, signals
 from app.agents.checkpointer import SqlCheckpointSaver
 from app.agents.graph import build_graph, compact_point, context_size, thread_config
 from app.agents.llm import text_of
@@ -166,7 +166,8 @@ class Runtime:
                 JOIN orgs o ON o.id = a.org_id
                 LEFT JOIN deliveries d ON d.agent_id = a.id AND d.status = 'pending'
                      AND d.available_at <= strftime('%Y-%m-%d %H:%M:%f', 'now')
-                WHERE a.status = 'active' AND o.status = 'running' AND a.kind != 'human'
+                WHERE a.status = 'active' AND o.status = 'running'
+                  AND a.kind NOT IN ('human', 'linked')
                   AND a.runtime_status NOT IN ('awaiting_approval', 'error')
                   AND (a.retry_at IS NULL OR a.retry_at <= strftime('%Y-%m-%d %H:%M:%f', 'now'))
                   AND (d.id IS NOT NULL OR (a.runtime_status IN ('retrying', 'cooling_down')))
@@ -257,12 +258,13 @@ class Runtime:
 
     async def _runnable(self, agent_id: str) -> bool:
         """A standby or paused agent keeps its mail but takes no slot (and no queue place).
-        A human's mail waits for whoever answers as them (services/humans.py)."""
+        A human's mail waits for whoever answers as them (services/humans.py), and a linked
+        session's for its next step (services/linked.py)."""
         async with SessionLocal() as session:
             return bool(await session.scalar(select(func.count()).select_from(Agent).join(
                 Org, Org.id == Agent.org_id).where(
                 Agent.id == agent_id, Agent.status == "active", Org.status == "running",
-                Agent.kind != "human")))
+                Agent.kind.not_in(kinds.PASSIVE))))
 
     async def _has_pending(self, agent_id: str) -> bool:
         if not await self._runnable(agent_id):
@@ -290,7 +292,7 @@ class Runtime:
             return False
         if not await self._within_limits(agent, org):
             return False
-        if agent.kind == "human":
+        if agent.kind in kinds.PASSIVE:
             return False
         if agent.kind != "llm":
             return await self._activate_external(agent, org)

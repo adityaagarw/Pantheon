@@ -965,6 +965,30 @@ export interface AccountSignIn {
 }
 
 /** Server mode: Pantheon in a browser on a chosen port. */
+/** Settings → Your tools: the user's own Claude Code / Codex sessions (engine services/linked.py). */
+export interface LinkedSession {
+  agentId: string;
+  orgId: string;
+  orgName: string;
+  name: string;
+  tool: string;
+  folder: string;
+  status: string;
+  detail: string;
+  working: boolean;
+  updatedAt: string | null;
+}
+
+export interface LinkedOverview {
+  sessions: LinkedSession[];
+  setup: {
+    url: string;
+    claude: { connected: boolean; steer: boolean; mcpCommand: string; hooks: Record<string, unknown> };
+    codex: { connected: boolean; toml: string };
+    other: { mcpServers: Record<string, unknown>; http: string };
+  };
+}
+
 export interface ServerStatus {
   enabled: boolean;
   port: number;

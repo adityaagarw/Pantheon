@@ -26,6 +26,7 @@ from app.api import (
     flows,
     host,
     kinds,
+    linked,
     meetings,
     memory,
     observe,
@@ -134,10 +135,16 @@ async def lifespan(app: FastAPI):
     from app.services import memory as memory_svc
 
     backfill = asyncio.create_task(memory_svc.backfill(), name="memory-backfill")
+    from app.services import linked as linked_sessions
+
+    await linked.start_mcp()
+    await linked_sessions.start()
     log.info("Pantheon runtime started")
     try:
         yield
     finally:
+        await linked_sessions.stop()
+        await linked.stop_mcp()
         watcher.cancel()
         poller.cancel()
         backfill.cancel()
@@ -190,7 +197,7 @@ for r in (orgs.router, comms.router, meetings.router, work.router, observe.route
           voice.router, world.router, extend.router, stage.router, memory.router, whiteboards.router,
           attachments.router, secrets.router, host.router, shadow.router, stagedocs.router,
           bench.router, packs.router, workspaces.router, flows.router, bridge.router, kinds.router,
-          computer.router, server.router, accounts.router,
+          computer.router, server.router, accounts.router, linked.router,
           ws.router):
     app.include_router(r)
 
@@ -200,4 +207,5 @@ async def health() -> dict[str, object]:
     return {"status": "ok", "runtime": runtime.started}
 
 
+app.router.routes.append(linked.mcp_route())  # MCP for the user's own tools
 webui.mount(app)  # last: the interface's catch-all route

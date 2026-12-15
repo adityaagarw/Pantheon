@@ -418,7 +418,7 @@ async def post(
                     "You" if sender.type == "user" else "Pantheon"
                 s.add(UserInboxItem(org_id=org_id, kind="human", ref_id=agent.id,
                                     title=f"{who} → {agent.name}: {content[:160]}"))
-            if status == "pending" and agent.kind != "human":
+            if status == "pending" and agent.kind not in ("human", "linked"):
                 woken.append(rid)
                 if agent.status == "standby" and rouses:
                     agent.status = "active"

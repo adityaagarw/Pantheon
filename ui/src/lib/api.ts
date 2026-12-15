@@ -61,6 +61,7 @@ import type {
   WizardTools,
   Turn,
   TurnDetail,
+  LinkedOverview,
 } from "./types";
 import { engineHttp } from "@/lib/engine";
 
@@ -356,6 +357,10 @@ export const api = {
   agentBrowser: (agentId: string) => get<{ open: boolean; url: string; title: string }>(`/agents/${agentId}/browser`),
   computer: () => get<ComputerStatus>("/computer"),
   server: () => get<ServerStatus>("/server"),
+  linked: () => get<LinkedOverview>("/linked"),
+  connectLinked: (tool: "claude-code" | "codex", steer = false) =>
+    post<{ ok: boolean; notes: string[] }>(`/linked/connect/${tool}${steer ? "?steer=true" : ""}`),
+  disconnectLinked: (tool: "claude-code" | "codex") => post<{ ok: boolean; notes: string[] }>(`/linked/disconnect/${tool}`),
   setServer: (b: { enabled?: boolean; port?: number; newAccessCode?: boolean }) => put<ServerStatus>("/server", b),
   setComputer: (backend: string) => put<ComputerStatus>("/computer", { backend }),
   computerStop: () => post<ComputerStatus>("/computer/stop"),

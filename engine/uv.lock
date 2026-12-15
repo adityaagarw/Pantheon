@@ -412,14 +412,14 @@ wheels = [
 
 [[package]]
 name = "cua-driver"
-version = "0.35.2"
+version = "0.73.1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/36/314b75b8b2c53200621a2afde7837a8b2c8589e162455a53e31736ee207e/cua_driver-0.35.2-py3-none-macosx_13_0_universal2.whl", hash = "sha256:9e371b6376130105bd0992a13057beae6ef79df5f287436f044dc3c9e63f19bb", size = 48770377, upload-time = "2026-10-13T14:21:14.951Z" },
-    { url = "https://files.pythonhosted.org/packages/be/97/d5582bea444e87dfe5bf71cd6d91fc34ec4303a85a1e906b15d7b10745f7/cua_driver-0.35.2-py3-none-manylinux_2_31_aarch64.whl", hash = "sha256:d717b008f2ede67887d2e832aece70968ac5eced4653aaf9fe1736f9fc50f666", size = 34521083, upload-time = "2026-10-13T14:21:18.674Z" },
-    { url = "https://files.pythonhosted.org/packages/26/04/9c2fb1a47f5dd63a22193a2d85e333a4637441bd89a18b725c50eecc2a5a/cua_driver-0.35.2-py3-none-manylinux_2_31_x86_64.whl", hash = "sha256:ba7de12b6a5aa7dd8c229749b006fdb74ea78fd49ba28e9b47b326813417b3af", size = 34400526, upload-time = "2026-10-13T14:21:22.881Z" },
-    { url = "https://files.pythonhosted.org/packages/c4/ac/88d4b95580aa31fec55e14b2fe0823be3d1272222450a82bab21f8eb4254/cua_driver-0.35.2-py3-none-win_amd64.whl", hash = "sha256:336850ec1b0d781170b89ef9439a62b4f4d5b45a1144129986f02d08b6a9800f", size = 32065370, upload-time = "2026-10-13T14:21:26.405Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/2b/ff1a7cf94d0de605eb0d0f33106a48e540748d2c17cf51898d15b07c1c87/cua_driver-0.35.2-py3-none-win_arm64.whl", hash = "sha256:016169f62851856b9b0668bbf6f45499e3db923a2a9c20e3a51f58528885a44e", size = 29867787, upload-time = "2026-10-13T14:21:29.736Z" },
+    { url = "https://files.pythonhosted.org/packages/c3/e3/06c6f1a38da47c8c48f6cebd6e3c9d8aeddadeede4b6ab8eb986e113cc6c/cua_driver-0.73.1-py3-none-macosx_13_0_universal2.whl", hash = "sha256:572fe54bf9a556f5cc790349769ccda007fac61a4fa54211e767f5ce39c6c71b", size = 42752523, upload-time = "2026-12-07T15:10:08.664Z" },
+    { url = "https://files.pythonhosted.org/packages/c6/c0/01a5fbd9699df4710cd476d105125bc82228dfa0dbca1cbb227df0e04b9d/cua_driver-0.73.1-py3-none-manylinux_2_31_aarch64.whl", hash = "sha256:c17c045487d673530cdec1c9d1b5768ab98e336f4f0618280a53689cf09b12ca", size = 27609038, upload-time = "2026-12-07T15:10:17.541Z" },
+    { url = "https://files.pythonhosted.org/packages/88/cd/4f170ae78347a24a6bd44f503c4f14155babf21c380153a34c5bf5bba5d0/cua_driver-0.73.1-py3-none-manylinux_2_31_x86_64.whl", hash = "sha256:9b3cc6f56c9fe8d87ce3d3ebb49f0a4993eb1cb622a5a25c18d2c2f6f29a79fa", size = 29623080, upload-time = "2026-12-07T15:10:13.336Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/3c/d1bcf5a7d9f4d8a44da1c9c3c01cf40e06aa765f80f228713bfbfeceec40/cua_driver-0.73.1-py3-none-win_amd64.whl", hash = "sha256:f6ab3c50623a65a666275c9dd4fbe845d9b282e0a2426a7c7370456d7fc0b02f", size = 30902017, upload-time = "2026-12-07T15:10:23.032Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/70/8211c2f02dfd13f9d25145febbd8eda24e90fc16ddeaa14049bec8717207/cua_driver-0.73.1-py3-none-win_arm64.whl", hash = "sha256:146e84a6f45036da1a4e5313cf0c0b745669a198f85e83e5df696ff31c6a3ca0", size = 28576705, upload-time = "2026-12-07T15:10:27.465Z" },
 ]
 
 [[package]]
